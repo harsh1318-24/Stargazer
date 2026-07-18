@@ -1,0 +1,178 @@
+@import "tailwindcss";
+
+/* =========================
+   Base
+========================= */
+@font-face {
+  font-family: "Stargazer";
+  src: url("/fonts/Stargazer.ttf") format("opentype");
+  /* or */
+  /* src: url("/fonts/Stargazer.ttf") format("truetype"); */
+  font-weight: normal;
+  font-style: normal;
+}
+
+.stargazer-font {
+  font-family: "Stargazer", sans-serif;
+}
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  @apply bg-black text-white overflow-x-hidden;
+}
+
+/* =========================
+   Utility Classes
+========================= */
+
+.flex-center {
+  @apply flex items-center justify-center;
+}
+
+.absolute-center {
+  @apply absolute left-1/2 top-1/2;
+  transform: translate(-50%, -50%);
+}
+
+/* =========================
+   Hero
+========================= */
+
+.special-font {
+  font-family: Arial, Helvetica, sans-serif;
+  font-weight: 900;
+  letter-spacing: -0.05em;
+}
+
+.hero-heading {
+  font-size: clamp(4rem, 10vw, 9rem);
+  line-height: 0.9;
+  font-weight: 900;
+  text-transform: uppercase;
+}
+
+.mask-clip-path {
+  clip-path: polygon(14% 0%, 72% 0%, 88% 90%, 0% 95%);
+}
+
+/* =========================
+   Loader
+========================= */
+
+.three-body {
+  --uib-size: 48px;
+  --uib-speed: 0.8s;
+  --uib-color: white;
+
+  position: relative;
+  display: inline-block;
+  width: var(--uib-size);
+  height: var(--uib-size);
+
+  animation: spin78236 calc(var(--uib-speed) * 2.5) infinite linear;
+}
+
+.three-body__dot {
+  position: absolute;
+  width: 30%;
+  height: 30%;
+  background: var(--uib-color);
+  border-radius: 50%;
+}
+
+.three-body__dot:nth-child(1) {
+  top: 5%;
+  left: 35%;
+}
+
+.three-body__dot:nth-child(2) {
+  bottom: 15%;
+  left: 5%;
+}
+
+.three-body__dot:nth-child(3) {
+  bottom: 15%;
+  right: 5%;
+}
+
+@keyframes spin78236 {
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+/* =========================
+   Floating Navbar
+========================= */
+
+.floating-nav {
+  @apply rounded-xl bg-white shadow-lg backdrop-blur-md;
+}
+
+.nav-hover-btn {
+  @apply relative text-sm uppercase tracking-widest text-black transition-colors duration-300;
+}
+
+.nav-hover-btn:hover {
+  @apply text-violet-600;
+}
+
+.nav-hover-btn::after {
+  content: "";
+  @apply absolute left-0 -bottom-1 h-0.5 w-0 bg-violet-600 transition-all duration-300;
+}
+
+.nav-hover-btn:hover::after {
+  @apply w-full;
+}
+
+/* =========================
+   Audio Indicator
+========================= */
+
+.indicator-line {
+  width: 3px;
+  height: 14px;
+  background: black;
+  border-radius: 9999px;
+  opacity: 0.5;
+  transform-origin: center bottom;
+}
+
+.indicator-line.active {
+  animation: sound-bars 1s ease-in-out infinite;
+}
+
+@keyframes sound-bars {
+  0% {
+    transform: scaleY(0.4);
+    opacity: 0.5;
+  }
+
+  25% {
+    transform: scaleY(1);
+    opacity: 1;
+  }
+
+  50% {
+    transform: scaleY(0.5);
+    opacity: 0.8;
+  }
+
+  75% {
+    transform: scaleY(0.9);
+    opacity: 1;
+  }
+
+  100% {
+    transform: scaleY(0.4);
+    opacity: 0.5;
+  }
+}
+#journal-title {
+  text-shadow:
+    0 0 15px rgba(255,255,255,0.25),
+    0 0 40px rgba(255,255,255,0.12);
+}
