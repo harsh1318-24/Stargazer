@@ -12,12 +12,7 @@ import MeditationClock from "./components/MeditationClock/MeditationClock";
 export default function App() {
   const [loading, setLoading] = useState(true);
 
-  // if (loading) {
-  //   return (
-  //     <LoadingScreen onComplete={() => setLoading(false)} />
-  //   );
-  // }
-
+  
   return (
     <>
       <Navbar />
